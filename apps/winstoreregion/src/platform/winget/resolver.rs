@@ -173,7 +173,7 @@ mod tests {
             .expect("the live catalogue answers for a globally available product");
 
         assert_eq!(product.product_id.as_str(), "9NZVDKPMR9RD");
-        assert!(!product.display_name.trim().is_empty());
+        assert_ne!(product.display_name.trim(), "");
         assert!(
             install_supported_in_v0_1(product.install_classification),
             "this product is delivered by Microsoft Store and must be installable"

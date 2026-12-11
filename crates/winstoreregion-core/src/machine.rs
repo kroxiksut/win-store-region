@@ -678,7 +678,7 @@ mod tests {
                 event: InstallationOperationEvent::BeginInstall,
             })
         );
-        assert!(persistence.states.is_empty());
+        assert_eq!(persistence.states, [] as [DurableOperationState; 0]);
 
         for event in [
             InstallationOperationEvent::BeginResolvingProduct,

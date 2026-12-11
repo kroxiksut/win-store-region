@@ -448,7 +448,7 @@ mod tests {
             PROJECT_REPOSITORY,
             "https://github.com/kroxiksut/win-store-region"
         );
-        assert!(!MICROSOFT_REGION_DOCUMENTATION_TITLE.trim().is_empty());
+        assert_ne!(MICROSOFT_REGION_DOCUMENTATION_TITLE.trim(), "");
     }
 
     #[test]
