@@ -10,17 +10,9 @@ involves changing a real setting on someone else's machine.
 
 ## Before you write code
 
-**Read `AGENTS.md` first.** It is the map of which document owns which rules;
-every rule has exactly one home, and changing a rule means changing it where it
-lives rather than restating it somewhere new.
-
 **Specification before code.** Implementation proceeds only for work that has
-been explicitly requested, after the relevant part of `TASKS_ru.md` has been
-worked through. `TASKS_ru.md` is the product source of truth and is written in
-Russian; where any other document contradicts it, it wins. Diagnostics, probes,
-and experiments are exempt from this rule — you are always free to go and find
-out what is true. The full statement lives in `AI_RULES.md`, "Specification
-Before Code".
+been explicitly requested. Diagnostics, probes, and experiments are exempt from
+this rule — you are always free to go and find out what is true.
 
 If you want to change behaviour, open an issue describing the behaviour first.
 A pull request that arrives before the discussion is likely to be asking for a
@@ -39,7 +31,6 @@ a durable record that says how to put it back. Concretely:
 - a failure, a crash, or a killed process leaves the record in place, and the
   next start offers the region back.
 
-The full statement is in `AI_RULES.md`, "Region and Installation Safety".
 Nothing in this project may weaken it. A change that makes a happy path shorter
 by skipping a read-back will not be merged.
 
@@ -88,11 +79,11 @@ cargo test --workspace -- --ignored
 
 ### Where new code goes
 
-`AI_RULES.md`, "Module Placement", owns the rule. In short: a rule about one
-subject belongs in that subject's module; a rule joining two subjects belongs in
-the module that owns the decision. The core crate `winstoreregion-core` is
-GUI-independent and must never depend on the executable crate; COM types,
-`HRESULT` values, and localized text do not cross the platform boundary.
+A rule about one subject belongs in that subject's module; a rule joining two
+subjects belongs in the module that owns the decision. The core crate
+`winstoreregion-core` is GUI-independent and must never depend on the executable
+crate; COM types, `HRESULT` values, and localized text do not cross the platform
+boundary.
 
 **Adding a file means adding it to `STRUCTURE.md`.** Every module states its
 subject in its own `//!` header.

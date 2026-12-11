@@ -19,6 +19,11 @@ env:
   # developer's working tree stays clean. A runner discards its tree anyway, and
   # the default directory is the one the cache below knows how to find.
   CARGO_TARGET_DIR: target
+  # A runner takes whatever stable is current, and a new stable can bring a lint
+  # that fails code which did not change. So the version is named here and
+  # installed in every job. Raise it on purpose, and change the release workflow
+  # with it.
+  RUST_TOOLCHAIN: "1.100.1"
 
 jobs:
   check:
@@ -26,6 +31,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Use the pinned toolchain
+        run: |
+          rustup toolchain install ${{ env.RUST_TOOLCHAIN }} --no-self-update --profile minimal -c clippy -c rustfmt
+          rustup default ${{ env.RUST_TOOLCHAIN }}
 
       - name: Name the toolchain in the log
         run: |
@@ -74,6 +84,11 @@ jobs:
             suffix: '-unverified'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Use the pinned toolchain
+        run: |
+          rustup toolchain install ${{ env.RUST_TOOLCHAIN }} --no-self-update --profile minimal -c clippy -c rustfmt
+          rustup default ${{ env.RUST_TOOLCHAIN }}
 
       - name: Add the target
         run: rustup target add ${{ matrix.target }}

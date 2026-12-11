@@ -15,7 +15,6 @@ path = "src/main.rs"
 FileDescription = "WinStoreRegion"
 OriginalFilename = "WinStoreRegion.exe"
 ProductName = "WinStoreRegion"
-ProductVersion = "0.1.0"
 
 [dependencies]
 serde_json = "=1.0.151"

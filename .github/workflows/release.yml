@@ -10,6 +10,10 @@ on:
 env:
   CARGO_TERM_COLOR: always
   CARGO_TARGET_DIR: target
+  # The version the CI workflow pins, so that a release is built with the
+  # compiler its checks ran on and not with whatever stable is current on the
+  # day of the tag. Change both files together.
+  RUST_TOOLCHAIN: "1.100.1"
 
 jobs:
   build:
@@ -43,6 +47,11 @@ jobs:
             throw "CHANGELOG.md has no section for $tag"
           }
           Write-Output "tag, manifest and changelog agree on $manifest"
+
+      - name: Use the pinned toolchain
+        run: |
+          rustup toolchain install ${{ env.RUST_TOOLCHAIN }} --no-self-update --profile minimal
+          rustup default ${{ env.RUST_TOOLCHAIN }}
 
       - name: Add the target
         run: rustup target add ${{ matrix.target }}

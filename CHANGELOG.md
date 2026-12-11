@@ -12,6 +12,18 @@ not a hedge about quality: `1.0.0` promises that the interface is settled, and
 that promise is not made until the program has run somewhere other than the
 machine it was written on.
 
+## Unreleased
+
+No behaviour changed.
+
+- The properties of the executable reported product version 0.1.0. They now
+  report the version of the release.
+- The Simplified Chinese interface and its README were revised against the
+  English originals. Mistranslations, omissions and sentences that said the
+  opposite of the English are fixed, among them a disclaimer in the README that
+  had lost its "not". Terms, punctuation and the form of address are now
+  consistent across the interface.
+
 ## 0.1.2 — 2026-09-03
 
 Eight new interface languages, two of which made the window read right to left.

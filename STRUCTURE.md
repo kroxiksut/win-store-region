@@ -131,7 +131,7 @@ to `C:\temp\WinStoreRegion`.
 application crate may depend on core and owns only native presentation and
 platform-integration code.
 
-Every module file states its subject in its own `//!` header. `AI_RULES.md`,
-"Module Placement", owns the rule for deciding which file new code belongs in.
+Every module file states its subject in its own `//!` header. `CONTRIBUTING.md`,
+"Where new code goes", says how to decide which file new code belongs in.
 
 Files excluded by `.gitignore` are intentionally omitted from this document.

@@ -15,7 +15,7 @@
 //! diagnostics and dialog text all come from them, and no interface sentence
 //! is written at its use site. The one deliberate exception is the command
 //! line, which is English in every language because the arguments are read
-//! before a language has been chosen — see `AI_RULES.md`.
+//! before a language has been chosen.
 
 include!(concat!(env!("OUT_DIR"), "/languages.rs"));
 
