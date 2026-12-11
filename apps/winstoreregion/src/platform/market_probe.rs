@@ -644,8 +644,14 @@ mod tests {
 
     #[test]
     fn a_catalogue_answer_nobody_can_read_refuses_nothing() {
-        assert!(catalog_packages(b"not json at all").is_empty());
-        assert!(catalog_packages(br#"{"Product":{}}"#).is_empty());
+        assert_eq!(
+            catalog_packages(b"not json at all"),
+            [] as [CatalogPackage; 0]
+        );
+        assert_eq!(
+            catalog_packages(br#"{"Product":{}}"#),
+            [] as [CatalogPackage; 0]
+        );
     }
 
     #[test]
